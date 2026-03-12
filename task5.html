@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<link rel="stylesheet" href="task.css">
+<body>
+    <style>
+        body{
+font-family: Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+header{
+background:#333;
+color:white;
+padding:20px;
+}
+
+#quiz-container{
+background:white;
+width:400px;
+margin:40px auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+.option{
+display:block;
+padding:10px;
+margin:10px;
+border:1px solid gray;
+cursor:pointer;
+border-radius:5px;
+}
+
+.option:hover{
+background:#eee;
+}
+
+.correct{
+background:#4CAF50;
+color:white;
+}
+
+    </style>
+
+<header>
+<h1>JavaScript Quiz</h1>
+</header>
+
+<section id="quiz-container">
+
+<div id="question"></div>
+
+<div id="options"></div>
+
+<button id="submit">Submit Answer</button>
+
+</section>
+
+<footer>
+<h2 id="score">Score: 0</h2>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+<script>
+    // Questions array (objects)
+
+const questions = [
+{
+question: "What does HTML stand for?",
+options: ["Hyper Text Markup Language","High Text Machine Language","Hyper Tool Multi Language","None"],
+answer: "Hyper Text Markup Language"
+},
+
+{
+question: "Which language is used for styling web pages?",
+options: ["HTML","CSS","Python","C++"],
+answer: "CSS"
+},
+
+{
+question: "Which language is used for web interactivity?",
+options: ["Java","JavaScript","C","PHP"],
+answer: "JavaScript"
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedOption = "";
+
+// DOM elements
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const submitBtn = document.getElementById("submit");
+const scoreEl = document.getElementById("score");
+
+
+// function to load question
+
+const loadQuestion = () => {
+
+const {question, options} = questions[currentQuestion];
+
+questionEl.innerHTML = `<h3>${question}</h3>`;
+
+optionsEl.innerHTML = "";
+
+options.forEach(option => {
+
+const btn = document.createElement("div");
+btn.classList.add("option");
+btn.innerText = option;
+
+btn.addEventListener("click", () => {
+selectedOption = option;
+});
+
+optionsEl.appendChild(btn);
+
+});
+
+};
+
+
+// submit answer
+
+submitBtn.addEventListener("click", () => {
+
+const correctAnswer = questions[currentQuestion].answer;
+
+const optionNodes = document.querySelectorAll(".option");
+
+optionNodes.forEach(opt => {
+
+if(opt.innerText === correctAnswer){
+opt.classList.add("correct");
+}
+
+if(opt.innerText === selectedOption && selectedOption !== correctAnswer){
+opt.classList.add("wrong");
+}
+
+});
+
+if(selectedOption === correctAnswer){
+score++;
+}
+
+setTimeout(() => {
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+loadQuestion();
+}
+else{
+questionEl.innerHTML = "Quiz Finished!";
+optionsEl.innerHTML = "";
+scoreEl.innerText = `Final Score: ${score}`;
+}
+
+},1000);
+
+});
+
+
+// IIFE to start quiz
+
+(()=>{
+loadQuestion();
+})();
+</script>
+</html>
